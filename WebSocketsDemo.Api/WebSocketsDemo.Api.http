@@ -1,0 +1,6 @@
+@WebSocketsDemo.Api_HostAddress = http://localhost:5250
+
+GET {{WebSocketsDemo.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

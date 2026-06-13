@@ -1,0 +1,17 @@
+## .NET gitignore
+
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+.vs/
+*.user
+*.suo
+.idea/
+.vscode/
+.DS_Store
+[Tt]est[Rr]esult*/
+coverage*/
+*.nupkg
+.nuget/
