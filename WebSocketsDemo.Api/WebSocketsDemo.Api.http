@@ -1,6 +1,30 @@
-@WebSocketsDemo.Api_HostAddress = http://localhost:5250
+@WebSocketsDemo.Api_HostAddress = http://localhost:5289
 
-GET {{WebSocketsDemo.Api_HostAddress}}/weatherforecast/
+### List active WebSocket connections
+GET {{WebSocketsDemo.Api_HostAddress}}/api/connections
 Accept: application/json
 
 ###
+
+### Broadcast a server-initiated message to all connected WebSocket clients
+POST {{WebSocketsDemo.Api_HostAddress}}/api/connections/broadcast
+Content-Type: application/json
+
+{
+  "message": "Server is restarting in 5 minutes."
+}
+
+###
+
+### Broadcast with an empty message — returns 400
+POST {{WebSocketsDemo.Api_HostAddress}}/api/connections/broadcast
+Content-Type: application/json
+
+{
+  "message": ""
+}
+
+###
+
+# The WebSocket endpoint itself is not callable from a .http file.
+# Connect a WebSocket client instead, e.g.:  websocat ws://localhost:5289/ws
